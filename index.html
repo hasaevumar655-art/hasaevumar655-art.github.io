@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vesorial — ANTA · Under Armour</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --black: #0a0a0a;
+    --white: #ffffff;
+    --bg: #f7f7f7;
+    --red: #D70010;
+    --gold: #C47D07;
+    --gray: #8a8a8a;
+    --line: #e2e2e2;
+  }
+  body { font-family: 'Helvetica Neue', Arial, sans-serif; background: var(--bg); color: var(--black); line-height: 1.5; }
+
+  header {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--white); border-bottom: 1px solid var(--line);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 24px;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--black); }
+  .brand svg { width: 44px; height: 44px; }
+  .brand-name { font-size: 22px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; }
+  .brand-sub { font-size: 10px; letter-spacing: 2px; color: var(--gray); text-transform: uppercase; display: block; margin-top: -2px; }
+  .cart-toggle {
+    background: var(--black); color: var(--white); border: none;
+    padding: 10px 18px; border-radius: 999px;
+    font-size: 13px; font-weight: 700; letter-spacing: 1px; cursor: pointer;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .cart-toggle:hover { background: #333; }
+  .cart-count {
+    background: var(--white); color: var(--black); border-radius: 50%;
+    width: 20px; height: 20px; font-size: 11px;
+    display: inline-flex; align-items: center; justify-content: center; font-weight: 800;
+  }
+
+  .hero { text-align: center; padding: 70px 20px 50px; border-bottom: 1px solid var(--line); background: var(--white); }
+  .hero h1 { font-size: 44px; font-weight: 800; letter-spacing: 6px; text-transform: uppercase; }
+  .hero p { color: var(--gray); margin-top: 12px; font-size: 14px; letter-spacing: 2px; text-transform: uppercase; }
+
+  .brands {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 40px;
+    padding: 36px 20px; border-bottom: 1px solid var(--line); background: var(--white);
+  }
+  .brand-icon { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .brand-icon svg { width: 54px; height: 54px; }
+  .brand-icon span { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; font-weight: 700; }
+
+  .section-title {
+    text-align: center; font-size: 14px; letter-spacing: 4px;
+    text-transform: uppercase; color: var(--gray); margin: 50px 0 28px;
+  }
+  .products {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 22px; max-width: 1100px; margin: 0 auto; padding: 0 20px 40px;
+  }
+  .card {
+    background: var(--white); border: 1px solid var(--line); border-radius: 14px;
+    padding: 18px; transition: transform .2s, box-shadow .2s;
+  }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(0,0,0,.08); }
+  .card-logo { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+  .card-logo svg { width: 46px; height: 46px; }
+  .card-brand { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--gray); }
+  .card h3 { font-size: 17px; font-weight: 700; margin-bottom: 4px; }
+  .price { font-size: 18px; font-weight: 800; margin: 8px 0 12px; color: var(--red); }
+  select {
+    width: 100%; padding: 9px; border: 1px solid var(--line); border-radius: 8px;
+    background: var(--bg); font-size: 13px; margin-bottom: 10px; cursor: pointer;
+  }
+  .btn-add {
+    width: 100%; padding: 11px; background: var(--black); color: var(--white);
+    border: none; border-radius: 8px; font-size: 12px; font-weight: 700;
+    letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer;
+  }
+  .btn-add:hover { background: #333; }
+
+  .overlay { position: fixed; inset: 0; background: rgba(0,0,0,.5); opacity: 0; pointer-events: none; transition: .25s; z-index: 200; }
+  .overlay.open { opacity: 1; pointer-events: auto; }
+  .cart-drawer {
+    position: fixed; top: 0; right: -420px; width: 380px; max-width: 90vw;
+    height: 100%; background: var(--white); z-index: 201;
+    display: flex; flex-direction: column; transition: right .3s ease;
+    box-shadow: -10px 0 40px rgba(0,0,0,.15);
+  }
+  .cart-drawer.open { right: 0; }
+  .cart-head { display: flex; align-items: center; justify-content: space-between; padding: 20px; border-bottom: 1px solid var(--line); }
+  .cart-head h2 { font-size: 16px; letter-spacing: 2px; text-transform: uppercase; }
+  .cart-close { background: none; border: none; font-size: 26px; cursor: pointer; line-height: 1; }
+  .cart-items { flex: 1; overflow-y: auto; padding: 12px 20px; }
+  .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+  .cart-item small { color: var(--gray); display: block; }
+  .cart-item button { background: none; border: none; color: var(--red); font-size: 12px; cursor: pointer; font-weight: 700; }
+  .cart-empty { color: var(--gray); text-align: center; padding: 40px 0; font-size: 13px; }
+  .cart-foot { padding: 20px; border-top: 1px solid var(--line); }
+  .cart-total { font-size: 18px; font-weight: 800; margin-bottom: 14px; display: flex; justify-content: space-between; }
+  .btn-order {
+    width: 100%; padding: 14px; background: #25D366; color: #fff; border: none;
+    border-radius: 10px; font-size: 13px; font-weight: 800;
+    letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer;
+  }
+  .btn-order:hover { background: #1ebe5b; }
+
+  footer { text-align: center; padding: 30px 20px; border-top: 1px solid var(--line); color: var(--gray); font-size: 12px; letter-spacing: 2px; text-transform: uppercase; background: var(--white); }
+</style>
+</head>
+<body>
+
+<header>
+  <a class="brand" href="#">
+    <svg viewBox="0 0 64 64" fill="none">
+      <rect x="6" y="6" width="52" height="52" rx="14" fill="#0a0a0a"/>
+      <path d="M20 22 L32 46 L44 22" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="32" cy="18" r="3" fill="#D70010"/>
+    </svg>
+    <div>
+      <div class="brand-name">Vesorial</div>
+      <span class="brand-sub">Original Store</span>
+    </div>
+  </a>
+  <button class="cart-toggle" onclick="openCart()">
+    🛒 Корзина <span class="cart-count" id="cartCount">0</span>
+  </button>
+</header>
+
+<section class="hero">
+  <h1>Vesorial</h1>
+  <p>ANTA · Under Armour</p>
+</section>
+
+<!-- РЕАЛЬНЫЕ ЛОГОТИПЫ -->
+<div class="brands">
+  <!-- ANTA — официальный SVG -->
+  <div class="brand-icon">
+    <svg viewBox="0 0 24 24" fill="#D70010"><path d="M24 15.2372a20.744 20.744 0 0 0-9.86-7.5087 31.2657 31.2657 0 0 1 6.9097 1.0135l-1.5536-1.3192A29.1614 29.1614 0 0 0 9.0497 5.509a29.0797 29.0797 0 0 0-6.4051.7036L0 8.032c.335 0 .8376-.021 1.1747-.021a25.1537 25.1537 0 0 1 20.4571 10.48ZM9.1963 12.9758h3.3334l-.3329 1.183h-1.0532L9.9333 18.491H8.7692l1.206-4.3322H8.8655zm-3.771 0H6.468l.4376 2.9544.8229-2.9544h1.1977l-1.537 5.5152H6.221l-.4041-2.743-.7643 2.743H3.8841ZM0 18.491l2.8225-5.5131h1.181L3.769 18.491H2.5838l.0545-.7391H1.5264l-.3601.7391zm2.0206-1.8844h.6889l.2094-1.9474zm8.2122 1.8844 2.8288-5.5131h1.1768l-.2346 5.5131h-1.181l.0524-.7391h-1.1076l-.3644.7391zm2.0247-1.8844h.689l.2093-1.9474z"/></svg>
+    <span>ANTA</span>
+  </div>
+  <!-- Under Armour — официальный SVG -->
+  <div class="brand-icon">
+    <svg viewBox="0 0 24 24" fill="#1D1D1D"><path d="M15.954 12c-.089.066-.195.142-.324.233-.826.585-2.023.985-3.58.985h-.104c-1.556 0-2.755-.4-3.58-.985A36.43 36.43 0 018.042 12c.09-.067.196-.143.324-.234.825-.584 2.024-.985 3.58-.985h.104c1.557 0 2.756.401 3.58.985.129.09.235.167.325.234M24 7.181s-.709-.541-2.95-1.365c-1.968-.721-3.452-.883-3.452-.883l.006 4.243c0 .598-.162 1.143-.618 1.765-1.672-.61-3.254-.985-4.98-.985-1.728 0-3.308.375-4.98.985-.457-.619-.62-1.168-.62-1.765l.007-4.243s-1.494.16-3.463.883C.709 6.642 0 7.181 0 7.181c.093 1.926 1.78 3.638 4.435 4.82C1.777 13.18.09 14.887 0 16.818c0 0 .709.54 2.949 1.365 1.968.721 3.453.883 3.453.883l-.007-4.244c0-.597.164-1.143.619-1.764 1.672.61 3.252.983 4.98.983 1.727 0 3.309-.983.457.62.62 1.167.62 1.764l-.006 4.244s1.484-.16 3.452-.883c2.241-.826 2.95-1.365 2.95-1.365-.093-1.927-1.78-3.64-4.435-4.819 2.657-1.182 4.343-2.888 4.435-4.82"/></svg>
+    <span>Under Armour</span>
+  </div>
+</div>
+
+<div class="section-title">Каталог</div>
+<div class="products" id="products"></div>
+
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+<aside class="cart-drawer" id="cartDrawer">
+  <div class="cart-head">
+    <h2>Корзина</h2>
+    <button class="cart-close" onclick="closeCart()">×</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-foot">
+    <div class="cart-total"><span>Итого</span><span id="cartTotal">0 ₽</span></div>
+    <button class="btn-order" onclick="sendOrder()">Оформить в WhatsApp</button>
+  </div>
+</aside>
+
+<footer>Vesorial © 2025 · Original Store</footer>
+
+<script>
+  // ===== ЗАМЕНИТЕ НА СВОЙ НОМЕР (только цифры, без +) =====
+  const WHATSAPP_NUMBER = "79285003223";
+
+  // ===== ТОВАРЫ =====
+  const products = [
+    { id: 1, brand: "ANTA", name: "Кроссовки ANTA Runner", price: 7900, sizes: ["39","40","41","42","43","44"] },
+    { id: 2, brand: "ANTA", name: "Худи ANTA Classic", price: 5200, sizes: ["S","M","L","XL"] },
+    { id: 3, brand: "ANTA", name: "Футболка ANTA Sport", price: 2400, sizes: ["S","M","L","XL"] },
+    { id: 4, brand: "Under Armour", name: "Футболка UA Tech", price: 2900, sizes: ["S","M","L","XL"] },
+    { id: 5, brand: "Under Armour", name: "Шорты UA Speed", price: 3400, sizes: ["M","L","XL"] },
+    { id: 6, brand: "Under Armour", name: "Худи UA Rival", price: 5600, sizes: ["S","M","L","XL"] }
+  ];
+
+  // ===== РЕАЛЬНЫЕ SVG-ЛОГОТИПЫ =====
+  const brandIcons = {
+    "ANTA": `<svg viewBox="0 0 24 24" fill="#D70010"><path d="M24 15.2372a20.744 20.744 0 0 0-9.86-7.5087 31.2657 31.2657 0 0 1 6.9097 1.0135l-1.5536-1.3192A29.1614 29.1614 0 0 0 9.0497 5.509a29.0797 29.0797 0 0 0-6.4051.7036L0 8.032c.335 0 .8376-.021 1.1747-.021a25.1537 25.1537 0 0 1 20.4571 10.48ZM9.1963 12.9758h3.3334l-.3329 1.183h-1.0532L9.9333 18.491H8.7692l1.206-4.3322H8.8655zm-3.771 0H6.468l.4376 2.9544.8229-2.9544h1.1977l-1.537 5.5152H6.221l-.4041-2.743-.7643 2.743H3.8841ZM0 18.491l2.8225-5.5131h1.181L3.769 18.491H2.5838l.0545-.7391H1.5264l-.3601.7391zm2.0206-1.8844h.6889l.2094-1.9474zm8.2122 1.8844 2.8288-5.5131h1.1768l-.2346 5.5131h-1.181l.0524-.7391h-1.1076l-.3644.7391zm2.0247-1.8844h.689l.2093-1.9474z"/></svg>`,
+    "Under Armour": `<svg viewBox="0 0 24 24" fill="#1D1D1D"><path d="M15.954 12c-.089.066-.195.142-.324.233-.826.585-2.023.985-3.58.985h-.104c-1.556 0-2.755-.4-3.58-.985A36.43 36.43 0 018.042 12c.09-.067.196-.143.324-.234.825-.584 2.024-.985 3.58-.985h.104c1.557 0 2.756.401 3.58.985.129.09.235.167.325.234M24 7.181s-.709-.541-2.95-1.365c-1.968-.721-3.452-.883-3.452-.883l.006 4.243c0 .598-.162 1.143-.618 1.765-1.672-.61-3.254-.985-4.98-.985-1.728 0-3.308.375-4.98.985-.457-.619-.62-1.168-.62-1.765l.007-4.243s-1.494.16-3.463.883C.709 6.642 0 7.181 0 7.181c.093 1.926 1.78 3.638 4.435 4.82C1.777 13.18.09 14.887 0 16.818c0 0 .709.54 2.949 1.365 1.968.721 3.453.883 3.453.883l-.007-4.244c0-.597.164-1.143.619-1.764 1.672.61 3.252.983 4.98.983 1.727 0 3.309-.983.457.62.62 1.167.62 1.764l-.006 4.244s1.484-.16 3.452-.883c2.241-.826 2.95-1.365 2.95-1.365-.093-1.927-1.78-3.64-4.435-4.819 2.657-1.182 4.343-2.888 4.435-4.82"/></svg>`
+  };
+
+  let cart = [];
+
+  // ===== РЕНДЕР ТОВАРОВ =====
+  const productsDiv = document.getElementById("products");
+  products.forEach(p => {
+    const card = document.createElement("div");
+    card.className = "card";
+    card.innerHTML = `
+      <div class="card-logo">
+        ${brandIcons[p.brand]}
+        <span class="card-brand">${p.brand}</span>
+      </div>
+      <h3>${p.name}</h3>
+      <div class="price">${p.price.toLocaleString("ru-RU")} ₽</div>
+      <select id="size-${p.id}">
+        ${p.sizes.map(s => `<option value="${s}">Размер: ${s}</option>`).join("")}
+      </select>
+      <button class="btn-add" onclick="addToCart(${p.id})">В корзину</button>
+    `;
+    productsDiv.appendChild(card);
+  });
+
+  // ===== КОРЗИНА =====
+  function addToCart(id) {
+    const p = products.find(x => x.id === id);
+    const size = document.getElementById(`size-${id}`).value;
+    const found = cart.find(i => i.id === id && i.size === size);
+    if (found) found.qty++;
+    else cart.push({ id: p.id, name: p.name, brand: p.brand, price: p.price, size, qty: 1 });
+    renderCart();
+    openCart();
+  }
+
+  function removeFromCart(idx) {
+    cart.splice(idx, 1);
+    renderCart();
+  }
+
+  function renderCart() {
+    const box = document.getElementById("cartItems");
+    const count = cart.reduce((s, i) => s + i.qty, 0);
+    document.getElementById("cartCount").textContent = count;
+
+    if (!cart.length) {
+      box.innerHTML = `<div class="cart-empty">Корзина пуста</div>`;
+    } else {
+      box.innerHTML = cart.map((i, idx) => `
+        <div class="cart-item">
+          <div>
+            <strong>${i.name}</strong>
+            <small>${i.brand} · размер ${i.size} · ${i.qty} шт.</small>
+          </div>
+          <div style="text-align:right">
+            <div>${(i.price * i.qty).toLocaleString("ru-RU")} ₽</div>
+            <button onclick="removeFromCart(${idx})">Удалить</button>
+          </div>
+        </div>
+      `).join("");
+    }
+    const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+    document.getElementById("cartTotal").textContent = total.toLocaleString("ru-RU") + " ₽";
+  }
+
+  function openCart() {
+    document.getElementById("cartDrawer").classList.add("open");
+    document.getElementById("overlay").classList.add("open");
+  }
+  function closeCart() {
+    document.getElementById("cartDrawer").classList.remove("open");
+    document.getElementById("overlay").classList.remove("open");
+  }
+
+  // ===== ЗАКАЗ В WHATSAPP =====
+  function sendOrder() {
+    if (!cart.length) { alert("Корзина пуста!"); return; }
+    let msg = "🛒 *Новый заказ — Vesorial*\n\n";
+    cart.forEach(i => {
+      msg += `• ${i.name} (${i.brand}) — размер ${i.size} × ${i.qty} = ${(i.price * i.qty).toLocaleString("ru-RU")} ₽\n`;
+    });
+    const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+    msg += `\n*Итого: ${total.toLocaleString("ru-RU")} ₽*`;
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
+  }
+
+  renderCart();
+</script>
+</body>
+</html>
