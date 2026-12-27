@@ -24,49 +24,23 @@
     overflow-x: hidden;
   }
 
-  /* ===== ДИНАМИЧНЫЙ ФОН: ЧАСТИЦЫ + БЛОБЫ ===== */
+  /* ФОН */
   #particles {
-    position: fixed;
-    inset: 0;
-    z-index: -3;
+    position: fixed; inset: 0; z-index: -3;
     background: radial-gradient(circle at 20% 20%, #1c1c1c 0%, #0d0d0d 55%, #000 100%);
   }
   .bg-waves {
-    position: fixed;
-    inset: 0;
-    z-index: -2;
-    overflow: hidden;
-    pointer-events: none;
+    position: fixed; inset: 0; z-index: -2;
+    overflow: hidden; pointer-events: none;
   }
   .bg-waves span {
-    position: absolute;
-    display: block;
-    border-radius: 50%;
-    filter: blur(90px);
-    opacity: .3;
+    position: absolute; display: block;
+    border-radius: 50%; filter: blur(90px); opacity: .3;
     animation: floatBlob 20s ease-in-out infinite;
   }
-  .bg-waves span:nth-child(1) {
-    width: 460px; height: 460px;
-    background: #D70010;
-    top: -140px; left: -140px;
-    animation-duration: 18s;
-  }
-  .bg-waves span:nth-child(2) {
-    width: 420px; height: 420px;
-    background: #C9A227;
-    bottom: -160px; right: -120px;
-    animation-duration: 24s;
-    animation-delay: -6s;
-  }
-  .bg-waves span:nth-child(3) {
-    width: 320px; height: 320px;
-    background: #ffffff;
-    top: 45%; left: 55%;
-    opacity: .08;
-    animation-duration: 28s;
-    animation-delay: -10s;
-  }
+  .bg-waves span:nth-child(1) { width: 460px; height: 460px; background: #D70010; top: -140px; left: -140px; animation-duration: 18s; }
+  .bg-waves span:nth-child(2) { width: 420px; height: 420px; background: #C9A227; bottom: -160px; right: -120px; animation-duration: 24s; animation-delay: -6s; }
+  .bg-waves span:nth-child(3) { width: 320px; height: 320px; background: #ffffff; top: 45%; left: 55%; opacity: .08; animation-duration: 28s; animation-delay: -10s; }
   @keyframes floatBlob {
     0%, 100% { transform: translate(0,0) scale(1); }
     33% { transform: translate(70px, -50px) scale(1.12); }
@@ -80,20 +54,17 @@
     backdrop-filter: blur(14px);
     border-bottom: 1px solid rgba(255,255,255,.08);
     display: flex; align-items: center; justify-content: space-between;
-    padding: 12px 28px;
+    padding: 14px 32px;
     transition: padding .3s, background .3s;
   }
-  header.scrolled {
-    padding: 8px 28px;
-    background: rgba(13,13,13,.95);
-    box-shadow: 0 6px 24px rgba(0,0,0,.4);
-  }
+  header.scrolled { padding: 10px 32px; background: rgba(13,13,13,.95); box-shadow: 0 6px 24px rgba(0,0,0,.4); }
   .brand img {
-    height: 46px; width: auto; display: block;
-    background: #fff; border-radius: 8px; padding: 4px 8px;
+    height: 64px; width: auto; display: block;
+    background: #fff; border-radius: 10px; padding: 6px 12px;
+    box-shadow: 0 4px 14px rgba(0,0,0,.35);
     transition: height .3s;
   }
-  header.scrolled .brand img { height: 38px; }
+  header.scrolled .brand img { height: 50px; }
   .cart-toggle {
     background: var(--white); color: var(--black); border: none;
     padding: 10px 20px; border-radius: 999px;
@@ -111,39 +82,18 @@
   .cart-count.bump { transform: scale(1.45); }
 
   /* HERO */
-  .hero {
-    text-align: center;
-    padding: 110px 20px 80px;
-    color: var(--white);
-    position: relative;
-  }
+  .hero { text-align: center; padding: 110px 20px 80px; color: var(--white); position: relative; }
   .hero h1 {
-    font-size: clamp(34px, 7vw, 72px);
-    font-weight: 900;
-    letter-spacing: 12px;
+    font-size: clamp(34px, 7vw, 72px); font-weight: 900; letter-spacing: 12px;
     text-transform: uppercase;
     background: linear-gradient(90deg, #fff 0%, #C9A227 40%, #D70010 70%, #fff 100%);
     background-size: 300% auto;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     animation: shine 7s linear infinite;
   }
-  @keyframes shine {
-    to { background-position: 300% center; }
-  }
-  .hero p {
-    color: rgba(255,255,255,.6);
-    margin-top: 18px;
-    font-size: 13px;
-    letter-spacing: 4px;
-    text-transform: uppercase;
-  }
-  .hero .line {
-    width: 70px; height: 3px;
-    background: var(--gold);
-    margin: 22px auto 0;
-    border-radius: 2px;
-  }
+  @keyframes shine { to { background-position: 300% center; } }
+  .hero p { color: rgba(255,255,255,.6); margin-top: 18px; font-size: 13px; letter-spacing: 4px; text-transform: uppercase; }
+  .hero .line { width: 70px; height: 3px; background: var(--gold); margin: 22px auto 0; border-radius: 2px; }
 
   /* CONTROLS */
   .controls {
@@ -153,30 +103,17 @@
   }
   .filters { display: flex; flex-wrap: wrap; gap: 8px; }
   .filter-btn {
-    padding: 8px 16px;
-    border: 1px solid rgba(255,255,255,.25);
-    background: rgba(255,255,255,.06);
-    color: #fff;
-    border-radius: 999px;
-    font-size: 12px; font-weight: 600; letter-spacing: 1px;
-    cursor: pointer;
+    padding: 8px 16px; border: 1px solid rgba(255,255,255,.25);
+    background: rgba(255,255,255,.06); color: #fff; border-radius: 999px;
+    font-size: 12px; font-weight: 600; letter-spacing: 1px; cursor: pointer;
     transition: all .2s;
   }
   .filter-btn:hover { border-color: var(--gold); }
-  .filter-btn.active {
-    background: var(--gold);
-    color: #111;
-    border-color: var(--gold);
-  }
+  .filter-btn.active { background: var(--gold); color: #111; border-color: var(--gold); }
   .search-box {
-    padding: 10px 18px;
-    border: 1px solid rgba(255,255,255,.25);
-    background: rgba(255,255,255,.08);
-    color: #fff;
-    border-radius: 999px;
-    font-size: 13px;
-    width: 240px;
-    outline: none;
+    padding: 10px 18px; border: 1px solid rgba(255,255,255,.25);
+    background: rgba(255,255,255,.08); color: #fff; border-radius: 999px;
+    font-size: 13px; width: 240px; outline: none;
     transition: border-color .2s, background .2s;
   }
   .search-box::placeholder { color: rgba(255,255,255,.5); }
@@ -184,118 +121,73 @@
 
   /* PRODUCTS */
   .section-title {
-    text-align: center;
-    font-size: 13px;
-    letter-spacing: 5px;
-    text-transform: uppercase;
-    color: rgba(255,255,255,.55);
+    text-align: center; font-size: 13px; letter-spacing: 5px;
+    text-transform: uppercase; color: rgba(255,255,255,.55);
     margin: 36px 0 24px;
   }
   .products {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 24px;
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 20px 80px;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 24px; max-width: 1200px; margin: 0 auto; padding: 0 20px 80px;
   }
   .card {
     background: rgba(255,255,255,.97);
     border: 1px solid rgba(255,255,255,.15);
-    border-radius: 18px;
-    overflow: hidden;
+    border-radius: 18px; overflow: hidden;
     display: flex; flex-direction: column;
     transition: transform .3s, box-shadow .3s;
     animation: fadeUp .55s ease both;
     position: relative;
   }
-  .card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 24px 50px rgba(0,0,0,.5);
-  }
-  .card-img {
-    width: 100%; height: 300px;
-    object-fit: cover;
-    background: #eee;
-    transition: transform .5s;
-  }
+  .card:hover { transform: translateY(-8px); box-shadow: 0 24px 50px rgba(0,0,0,.5); }
+  .card-img { width: 100%; height: 300px; object-fit: cover; background: #eee; transition: transform .5s; }
   .card:hover .card-img { transform: scale(1.06); }
   .card-body { padding: 18px; display: flex; flex-direction: column; flex: 1; }
-  .card-brand {
-    font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
-    color: var(--gray); margin-bottom: 6px;
-  }
+  .card-brand { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--gray); margin-bottom: 6px; }
   .card h3 { font-size: 16px; font-weight: 700; margin-bottom: 6px; line-height: 1.3; }
 
-  /* ===== ИНТЕРЕСНЫЕ ЦЕНЫ ===== */
-  .price-wrap {
-    display: flex; align-items: baseline; gap: 10px;
-    margin: 8px 0 14px;
-  }
+  /* ЦЕНЫ */
+  .price-wrap { display: flex; align-items: baseline; gap: 10px; margin: 8px 0 14px; }
   .price {
-    display: inline-block;
-    font-size: 22px;
-    font-weight: 900;
-    letter-spacing: .5px;
+    display: inline-block; font-size: 22px; font-weight: 900; letter-spacing: .5px;
     background: linear-gradient(90deg, #D70010, #C9A227, #D70010);
     background-size: 200% auto;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     animation: priceShine 4s linear infinite;
-    padding: 4px 12px;
-    border-radius: 999px;
+    padding: 4px 12px; border-radius: 999px;
     border: 1px solid rgba(201,162,39,.45);
     background-color: rgba(201,162,39,.06);
     transition: box-shadow .3s, transform .3s;
   }
-  .card:hover .price {
-    box-shadow: 0 0 18px rgba(201,162,39,.35);
-    transform: scale(1.05);
-  }
-  @keyframes priceShine {
-    to { background-position: 200% center; }
-  }
-  .old-price {
-    font-size: 13px;
-    color: #9a9a9a;
-    text-decoration: line-through;
-  }
+  .card:hover .price { box-shadow: 0 0 18px rgba(201,162,39,.35); transform: scale(1.05); }
+  @keyframes priceShine { to { background-position: 200% center; } }
+  .old-price { font-size: 13px; color: #9a9a9a; text-decoration: line-through; }
+
+  /* БЕЙДЖ СКИДКИ — В ПРАВЫЙ ВЕРХНИЙ УГОЛ, ЧТОБЫ НЕ ПЕРЕКРЫВАТЬ БРЕНД */
   .discount-badge {
-    position: absolute;
-    top: 12px; left: 12px;
-    background: var(--red);
-    color: #fff;
-    font-size: 11px;
-    font-weight: 800;
-    padding: 4px 10px;
-    border-radius: 999px;
-    letter-spacing: 1px;
+    position: absolute; top: 12px; right: 12px;
+    background: var(--red); color: #fff;
+    font-size: 11px; font-weight: 800;
+    padding: 4px 10px; border-radius: 999px; letter-spacing: 1px;
     box-shadow: 0 4px 12px rgba(215,0,16,.4);
+    z-index: 2;
   }
 
   select {
-    width: 100%; padding: 10px;
-    border: 1px solid var(--line); border-radius: 10px;
-    background: var(--bg); font-size: 13px; margin-bottom: 12px;
-    cursor: pointer; outline: none;
+    width: 100%; padding: 10px; border: 1px solid var(--line);
+    border-radius: 10px; background: var(--bg); font-size: 13px;
+    margin-bottom: 12px; cursor: pointer; outline: none;
   }
   .btn-add {
-    width: 100%; padding: 12px;
-    background: var(--black); color: var(--white);
-    border: none; border-radius: 10px;
-    font-size: 12px; font-weight: 700;
-    letter-spacing: 1.5px; text-transform: uppercase;
-    cursor: pointer; margin-top: auto;
-    transition: background .2s, transform .2s;
+    width: 100%; padding: 12px; background: var(--black); color: var(--white);
+    border: none; border-radius: 10px; font-size: 12px; font-weight: 700;
+    letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer;
+    margin-top: auto; transition: background .2s, transform .2s;
   }
   .btn-add:hover { background: var(--red); transform: scale(1.03); }
   .btn-add:active { transform: scale(.97); }
 
   /* CART */
-  .overlay {
-    position: fixed; inset: 0; background: rgba(0,0,0,.6);
-    opacity: 0; pointer-events: none; transition: .25s; z-index: 200;
-  }
+  .overlay { position: fixed; inset: 0; background: rgba(0,0,0,.6); opacity: 0; pointer-events: none; transition: .25s; z-index: 200; }
   .overlay.open { opacity: 1; pointer-events: auto; }
   .cart-drawer {
     position: fixed; top: 0; right: -420px; width: 380px; max-width: 90vw;
@@ -305,19 +197,12 @@
     box-shadow: -10px 0 40px rgba(0,0,0,.35);
   }
   .cart-drawer.open { right: 0; }
-  .cart-head {
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 20px; border-bottom: 1px solid var(--line);
-  }
+  .cart-head { display: flex; align-items: center; justify-content: space-between; padding: 20px; border-bottom: 1px solid var(--line); }
   .cart-head h2 { font-size: 16px; letter-spacing: 2px; text-transform: uppercase; }
   .cart-close { background: none; border: none; font-size: 26px; cursor: pointer; transition: transform .2s; }
   .cart-close:hover { transform: rotate(90deg); }
   .cart-items { flex: 1; overflow-y: auto; padding: 12px 20px; }
-  .cart-item {
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 13px;
-    animation: fadeUp .3s ease both;
-  }
+  .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 13px; animation: fadeUp .3s ease both; }
   .cart-item small { color: var(--gray); display: block; }
   .cart-item button { background: none; border: none; color: var(--red); font-size: 12px; cursor: pointer; font-weight: 700; }
   .cart-empty { color: var(--gray); text-align: center; padding: 40px 0; font-size: 13px; }
@@ -347,10 +232,8 @@
   footer {
     text-align: center; padding: 36px 20px;
     border-top: 1px solid rgba(255,255,255,.08);
-    color: rgba(255,255,255,.45);
-    font-size: 12px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
+    color: rgba(255,255,255,.45); font-size: 12px;
+    letter-spacing: 2px; text-transform: uppercase;
     background: rgba(0,0,0,.35);
   }
 
@@ -365,14 +248,14 @@
     .controls { flex-direction: column; align-items: stretch; }
     .search-box { width: 100%; }
     .cart-toggle { padding: 9px 14px; font-size: 12px; }
-    .brand img { height: 38px; }
+    .brand img { height: 46px; }
+    header.scrolled .brand img { height: 38px; }
     .hero h1 { letter-spacing: 6px; }
   }
 </style>
 </head>
 <body>
 
-<!-- ФОН: canvas с частицами + блобы -->
 <canvas id="particles"></canvas>
 <div class="bg-waves">
   <span></span><span></span><span></span>
@@ -419,19 +302,19 @@
 <footer>Vesorial boutique · 2027</footer>
 
 <script>
-  // ===== ЗАМЕНИ НА СВОЙ НОМЕР (только цифры, без +) =====
-  const WHATSAPP_NUMBER = "79000000000";
+  // ===== ТВОЙ НОМЕР WHATSAPP =====
+  const WHATSAPP_NUMBER = "79285003223";
 
-  // oldPrice — зачёркнутая цена (можно убрать, если не нужна)
+  // ВАЖНО: проверь, какой photoX.jpg какому товару соответствует, и поправь name/price/brand под фото!
   const products = [
-    { id: 1, brand: "Under Armour", name: "Худи Under Armour с принтом на рукавах", price: 6500, oldPrice: 8200, sizes: ["S","M","L","XL","XXL"], img: "photo2.jpg" },
-    { id: 2, brand: "Jordan", name: "Худи Jordan 23 (чёрное)", price: 7200, oldPrice: 9000, sizes: ["S","M","L","XL"], img: "photo3.jpg" },
-    { id: 3, brand: "New Balance", name: "Худи New Balance Athletics", price: 6800, oldPrice: 8500, sizes: ["S","M","L","XL"], img: "photo4.jpg" },
+    { id: 1, brand: "ANTA", name: "Пуховик ANTA Sports Club (бирюзово-синий)", price: 12900, oldPrice: 16500, sizes: ["M","L","XL","XXL"], img: "photo2.jpg" },
+    { id: 2, brand: "Adidas", name: "Штаны Adidas Adventure", price: 5400, oldPrice: 6800, sizes: ["M","L","XL"], img: "photo3.jpg" },
+    { id: 3, brand: "Under Armour", name: "Худи Under Armour с принтом на рукавах", price: 6500, oldPrice: 8200, sizes: ["S","M","L","XL","XXL"], img: "photo4.jpg" },
     { id: 4, brand: "Nike", name: "Штаны Nike карго с молниями", price: 5900, oldPrice: 7400, sizes: ["M","L","XL","XXL"], img: "photo5.jpg" },
-    { id: 5, brand: "Adidas", name: "Штаны Adidas Adventure", price: 5400, oldPrice: 6800, sizes: ["M","L","XL"], img: "photo6.jpg" },
-    { id: 6, brand: "Under Armour", name: "Футболка Under Armour Originators", price: 3200, oldPrice: 4000, sizes: ["S","M","L","XL","XXL"], img: "photo7.jpg" },
-    { id: 7, brand: "ANTA", name: "Футболка ANTA Basketball", price: 3500, oldPrice: 4400, sizes: ["S","M","L","XL"], img: "photo8.jpg" },
-    { id: 8, brand: "ANTA", name: "Пуховик ANTA Sports Club", price: 12900, oldPrice: 16500, sizes: ["M","L","XL","XXL"], img: "photo9.jpg" },
+    { id: 5, brand: "Under Armour", name: "Футболка Under Armour Originators", price: 3200, oldPrice: 4000, sizes: ["S","M","L","XL","XXL"], img: "photo6.jpg" },
+    { id: 6, brand: "ANTA", name: "Футболка ANTA Basketball", price: 3500, oldPrice: 4400, sizes: ["S","M","L","XL"], img: "photo7.jpg" },
+    { id: 7, brand: "Jordan", name: "Худи Jordan 23 (чёрное)", price: 7200, oldPrice: 9000, sizes: ["S","M","L","XL"], img: "photo8.jpg" },
+    { id: 8, brand: "New Balance", name: "Худи New Balance Athletics", price: 6800, oldPrice: 8500, sizes: ["S","M","L","XL"], img: "photo9.jpg" },
     { id: 9, brand: "ANTA", name: "Куртка ANTA ветровка", price: 8900, oldPrice: 11000, sizes: ["M","L","XL"], img: "photo10.jpg" }
   ];
 
@@ -540,37 +423,30 @@
     scrollTopBtn.classList.toggle("show", window.scrollY > 400);
   });
 
-  // ===== ЧАСТИЦЫ НА ФОНЕ =====
+  // ЧАСТИЦЫ
   const canvas = document.getElementById("particles");
   const ctx = canvas.getContext("2d");
   let W, H, particles = [];
   const COUNT = 70;
   const MAX_DIST = 130;
 
-  function resize() {
-    W = canvas.width = window.innerWidth;
-    H = canvas.height = window.innerHeight;
-  }
+  function resize() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
   window.addEventListener("resize", resize);
   resize();
 
   for (let i = 0; i < COUNT; i++) {
     particles.push({
-      x: Math.random() * W,
-      y: Math.random() * H,
-      vx: (Math.random() - 0.5) * 0.6,
-      vy: (Math.random() - 0.5) * 0.6,
+      x: Math.random() * W, y: Math.random() * H,
+      vx: (Math.random() - 0.5) * 0.6, vy: (Math.random() - 0.5) * 0.6,
       r: Math.random() * 1.8 + 0.6
     });
   }
 
   function drawParticles() {
     ctx.clearRect(0, 0, W, H);
-    // линии
     for (let i = 0; i < COUNT; i++) {
       const p = particles[i];
-      p.x += p.vx;
-      p.y += p.vy;
+      p.x += p.vx; p.y += p.vy;
       if (p.x < 0 || p.x > W) p.vx *= -1;
       if (p.y < 0 || p.y > H) p.vy *= -1;
 
